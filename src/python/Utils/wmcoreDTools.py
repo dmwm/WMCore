@@ -354,7 +354,7 @@ def getComponentThreads(configFile, component, quiet=False):
     # Remove the parent pid from the list of currently running threads
     try:
         currThreads.remove(int(pid))
-    except ValueError or KeyError:
+    except (ValueError, KeyError):
         pass
 
     runningThreads = currThreads & startupThreads
@@ -650,7 +650,7 @@ def isComponentAlive(config, component=None, pid=None, trace=False, traceInterva
         # # Remove the parent pid from the list of currently running threads
         # try:
         #     currThreads.remove(int(pid))
-        # except ValueError or KeyError:
+        # except (ValueError, KeyError):
         #     pass
         pidTree['Parent'] = int(pid)
         pidTree['RunningThreads'] = currThreads
